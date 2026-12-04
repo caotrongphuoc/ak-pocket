@@ -25,7 +25,7 @@ ak-pocket/
 ├── docs/                   # guides and design documents
 └── resources/
     ├── bin/                # firmware binaries ready to flash
-    ├── case/               # 3D case files (STL, STEP, source)
+    ├── case/               # 3D case files (STL, 3MF, OpenSCAD source, drawing)
     └── images/<group>/     # images used by README and docs
 ```
 
@@ -92,7 +92,7 @@ Files in `docs/` follow the format `<NN>-<category>-<topic>.md`:
 
 | Component | Convention | Example |
 |---|---|---|
-| `NN` | A 2-digit sequence number, starting from `01`. Reflects reading order: guides come first, design docs come after. | `01`, `02`, `03` |
+| `NN` | A 2-digit sequence number, starting from `00`. Reflects reading order: guides come first, design docs come after. | `00`, `01`, `02` |
 | `category` | Document category. Only `guide` and `design` are allowed; do not add new categories. | `guide`, `design` |
 | `topic` | Main topic, written in `kebab-case` (lowercase, words separated by `-`). | `contributing-rules`, `flashing-firmware` |
 
@@ -107,7 +107,7 @@ Notes:
 
 ### 1. Images
 
-Images live under `resources/images/<group>/<lower_snake_case>.<ext>`. Examples of groups: `banner`, `board`, `case`, `games`, `assembly`.
+Images live under `resources/images/<group>/<lower_snake_case>.<ext>`. Examples of groups: `banner`, `board`, `case`, `games`, `assembly`. Images copied from an upstream repository (for example `board/`) keep their original name.
 
 ```
 resources/images/banner/banner_ak_pocket.gif
@@ -125,7 +125,7 @@ Format: `<product>-<firmware>-v<semver>[-<oled>].bin`, all lowercase, words sepa
 resources/bin/ak-base-kit-stm32l151-boot.bin
 resources/bin/ak-pocket-game-hub-v1.0.0-sh1106.bin
 resources/bin/ak-pocket-game-hub-v1.0.0-ssd1309.bin
-resources/bin/zomwar-v1.0.0.bin
+resources/bin/zomwar-game-application.bin
 ```
 
 | Binary | Flash address |
@@ -137,15 +137,16 @@ Never flash an application at `0x08000000`; it overwrites the bootloader.
 
 ### 3. 3D case files
 
-Format: `<part_name>-v<N>.<ext>`, part names in `lower_snake_case`, `N` is the case revision.
+Format: `ak_pocket_v<N>_<variant>_<part>.<ext>`, all `lower_snake_case`, `N` is the case revision, `variant` is `grove` or `nogrove`.
 
 ```
-resources/case/front_shell-v1.stl
-resources/case/back_shell-v1.stl
-resources/case/button_cap-v1.stl
+resources/case/stl_grove/ak_pocket_v7_grove_front.stl
+resources/case/stl_nogrove/ak_pocket_v7_nogrove_key_cap.stl
+resources/case/3mf_p2s/ak_pocket_v7_grove_16.4mm_plate1_body_main_color.3mf
+resources/case/source/ak_pocket_v7.scad
 ```
 
-When the case changes, add a new revision instead of overwriting the old one.
+Renders of the case go to `resources/images/case/case_<view>.png`. When the case changes, bump the revision number in every file name.
 
 ---
 

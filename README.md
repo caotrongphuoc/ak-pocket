@@ -34,6 +34,7 @@
 | :---: | :--- |
 | [README.md](README.md) | Project overview, game list, and quick start. |
 | [docs/01-guide-contributing-rules.md](docs/01-guide-contributing-rules.md) | Commit messages, file naming, and firmware release rules. |
+| [docs/02-guide-3d-case.md](docs/02-guide-3d-case.md) | Printing, wiring, and assembling the 3D printed case. |
 
 </div>
 
@@ -53,13 +54,37 @@ This repository contains **ready-to-flash firmware binaries**, the **3D case fil
 
 ### I. Hardware: AK Embedded Base Kit
 
+<table align="center">
+  <tr>
+    <td align="center"><img src="resources/images/board/ak-embedded-base-kit-version-3.jpg" alt="AK Embedded Base Kit - STM32L151 - v3.0" width="480"/></td>
+  </tr>
+</table>
+<p align="center"><strong><em>Figure 1:</em></strong> AK Embedded Base Kit - STM32L151</p>
+
 - MCU **STM32L151CBT6**: 128 KB Flash, 16 KB RAM.
 - **1.54" OLED**, **3 buttons** (Up, Down, Mode), **buzzer**.
 - **RS485**, **Qwiic** and **Grove** connectors.
 
+<table align="center">
+  <tr>
+    <td align="center"><img src="resources/images/board/board-view-top-bottom.png" width="900"/></td>
+  </tr>
+</table>
+<p align="center"><strong><em>Figure 2:</em></strong> Board view Top + Bottom</p>
+
 ### II. Case
 
-A two-part 3D printed shell with extended button caps, an OLED window, a buzzer opening, and a USB cut-out. Version 1 is USB powered (battery support is planned for v2).
+<table align="center">
+  <tr>
+    <td align="center"><img src="resources/images/case/case_front_iso_grove.png" alt="AK Pocket case front" width="400"/></td>
+    <td align="center"><img src="resources/images/case/case_back_iso.png" alt="AK Pocket case back" width="400"/></td>
+  </tr>
+</table>
+<p align="center"><strong><em>Figure 3:</em></strong> AK Pocket v7 case, front and back</p>
+
+A pocket-sized 3D printed case (64.2 x 87.7 mm, 14.6 or 16.4 mm thick depending on the Grove connectors) with a flat front, a clear lens over the OLED, low printed key caps, and a sliding battery door for **2 x AAA** batteries. The kit can also run from USB.
+
+STL files for any printer and ready-made plates for the Bambu Lab P2S are in [resources/case/](resources/case/). See [docs/02-guide-3d-case.md](docs/02-guide-3d-case.md).
 
 ### III. Firmware: AKOS Game Hub
 
@@ -110,12 +135,18 @@ A two-part 3D printed shell with extended button caps, an OLED window, a buzzer 
 
 3. **Play:** reset the kit and pick a game from the Game Hub menu.
 
+Other binaries in [resources/bin/](resources/bin/):
+
+| File | Flash address | Description |
+| :--- | :---: | :--- |
+| `ak-base-kit-stm32l151-boot.bin` | `0x08000000` | AK Base Kit bootloader, only needed on a blank kit. |
+| `zomwar-game-application.bin` | `0x08003000` | [Zomwar](https://github.com/caotrongphuoc/zomwar-game) as a standalone game. |
+
 ## Build Your Own
 
 1. Get an [AK Embedded Base Kit](https://epcb.vn/products/ak-embedded-base-kit-lap-trinh-nhung-vi-dieu-khien-mcu).
-2. Print the case.
-3. Fit the kit into the case.
-4. Flash the firmware (see [Quick Start](#quick-start)).
+2. Print the case and fit the kit into it: [docs/02-guide-3d-case.md](docs/02-guide-3d-case.md).
+3. Flash the firmware (see [Quick Start](#quick-start)).
 
 ## Credits
 
