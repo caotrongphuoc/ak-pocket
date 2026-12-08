@@ -1,6 +1,6 @@
 <h1 align="center">3D printed case guide</h1>
 
-This guide covers the AK Pocket v7 case: which files to print, printer settings, the parts to buy, the battery wiring, and the assembly steps. The case fits the AK Embedded Base Kit (board v3 / REV 2.3), has a flat front with a clear lens over the OLED, and runs on 2 x AAA batteries or USB.
+This guide covers the AK Pocket v7.1 case: which files to print, printer settings, the parts to buy, the battery wiring, and the assembly steps. The case fits the AK Embedded Base Kit (board v3 / REV 2.3), has a flat front with a clear lens over the OLED, and runs on 2 x AAA batteries or USB.
 
 ---
 
@@ -23,7 +23,7 @@ This guide covers the AK Pocket v7 case: which files to print, printer settings,
     <td align="center"><img src="../resources/images/case/case_overview.png" alt="AK Pocket v7 case overview" width="900"/></td>
   </tr>
 </table>
-<p align="center"><strong><em>Figure 1:</em></strong> AK Pocket v7, front, back, and cross section</p>
+<p align="center"><strong><em>Figure 1:</em></strong> AK Pocket case, front, back, and cross section (v7 render)</p>
 
 Pick the variant that matches your kit:
 
@@ -36,7 +36,7 @@ Key features:
 
 - **Flat front:** a 1.0 mm clear lens sits flush in the front shell, with a black bezel underneath that rests on the OLED glass.
 - **Low key caps:** printed caps sit on the TS-1102S buttons and stick out 1.2 mm (`grove`) or 1.7 mm (`nogrove`).
-- **2 x AAA:** battery box at the bottom with a sliding battery door; a 5 V boost module feeds the kit through J9.
+- **2 x AAA:** battery box at the bottom with a sliding battery door and slots for the contacts of a store-bought 2 x AAA holder; a 5 V boost module feeds the kit through J9.
 - **Side power switch** with ON / OFF engraved, and an L-shaped keychain hole in the bottom-right corner.
 
 <table align="center">
@@ -47,7 +47,17 @@ Key features:
 </table>
 <p align="center"><strong><em>Figure 2:</em></strong> Exploded view and inside view</p>
 
-Full dimensions: [technical drawing (PDF)](../resources/case/ak_pocket_v7_drawing.pdf).
+Full dimensions: [technical drawing (PDF)](../resources/case/ak_pocket_v7_drawing.pdf). The drawing is from v7; v7.1 keeps the same outer dimensions.
+
+### What changed in v7.1
+
+v7.1 keeps the v7 shape and fit. It changes the engravings and the battery box:
+
+- **Text and logo** are as large as the space allows, so they print cleanly: League Gothic font, "OFF" / "ON" 1.9 mm tall on the switch side, "OK" and the 2 arrows under the keys 4 mm tall, "AK POCKET" 9.6 mm tall on the right side door, the slogan 4.1 mm tall on the left side door.
+- **Back:** the "AK BASE KIT STM32L151" line is gone. The AK Foundation logo is 1.4 times larger (36 x 40.6 mm), in a 0.8 mm deep recess, and the logo inlay on plate 2 grows to match.
+- **Battery box:** new slots hold the metal contacts of a store-bought 2 x AAA holder (see [Section IV](#iv-extra-parts)).
+- **Battery door:** "+" and "-" marks 3.5 mm tall above each battery replace the old text and arrow.
+- The lens and the lens cut file are unchanged.
 
 ---
 
@@ -57,16 +67,18 @@ All case files are in [resources/case/](../resources/case/):
 
 ```
 resources/case/
-├── 3mf_p2s/                  # ready-made plates for Bambu Lab P2S (one plate per material)
-├── stl_grove/                # STL parts, Grove variant
-├── stl_nogrove/              # STL parts, no-Grove variant
-├── source/                   # OpenSCAD source, lens cut file (DXF/SVG), logo
+├── 3mf_p2s/                  # v7.1 plates for Bambu Lab P2S (one plate per material)
+├── stl_grove/                # v7.1 STL parts, Grove variant
+├── stl_nogrove/              # v7.1 STL parts, no-Grove variant
+├── source/                   # v7 OpenSCAD source, lens cut file (DXF/SVG), logo
 └── ak_pocket_v7_drawing.pdf  # technical drawing
 ```
 
+Every STL is already in print orientation, with the same part as on the P2S plates.
+
 | STL part | Description | Suggested color |
 | :--- | :--- | :--- |
-| `*_front.stl` | Front shell (already flipped, outer face down) | Main color |
+| `*_front.stl` | Front shell (outer face down) | Main color |
 | `*_back.stl` | Back shell with battery box and switch holder | Main color |
 | `*_bezel.stl` | Screen bezel (top face down) | Matte black |
 | `*_lens.stl` | 1.0 mm lens. Print in clear PETG at 100% infill, or laser cut 1 mm acrylic from `source/ak_pocket_v7_lens_mica_1mm.dxf` / `.svg` | Clear |
@@ -118,7 +130,7 @@ Estimated time and filament (check the exact numbers after slicing):
 | :---: | :--- | :--- |
 | 4 | M3 x 12 countersunk screw, DIN 7991 / ISO 10642 (head D6.0, hex socket) | Heads sit flush with the back. |
 | 2 | AAA battery | |
-| 1 set | Battery contacts: 2 single (left end) + 1 double (right end) | |
+| 1 set | Battery contacts from a store-bought 2 x AAA holder: 2 single (spring "-" and flat "+") + 1 double | Push them into the slots of the battery box. |
 | 1 | Slide switch SS12D00G3 (3 mm lever) | Bend the 3 pins flat or cut them to 1 mm, then solder wires. |
 | 1 | 5 V boost module, max 16 x 11.4 x 4 mm, input from 2.0 V | For example Pololu U1V11F5. |
 | 1 | Schottky diode 1N5819 or SS14 | Blocks USB current from flowing back into the boost module. |
@@ -155,7 +167,7 @@ boost OUT- ---------------------------> J9 pin 9  (GND)
 
 ## VI. Assembly
 
-1. Fit the contacts into both ends of the battery box. The left end carries both terminals; the +/- marks are engraved inside the front shell (visible through the battery door opening).
+1. Push the battery contacts into the slots of the battery box from the PCB side, before closing the case. The wire end has 2 single slots, 11.2 mm wide, with a 0.6 mm wall between them so the terminals cannot touch: the spring contact ("-") and the flat contact ("+"). The other end has one 23 mm slot for the double contact. The slots are 0.9 mm thick. Put the spring contact at the end marked "-" on the battery door.
 2. Put the switch into its holder on the left side (lever through the slot) and fix it with a drop of glue. Stick the boost module to the floor in the top corner area.
 3. Plug the 2 male pins into J9 pins 9/10 and place the PCB on the 4 posts.
 4. Remove the 4 original black key caps. Drop the 3 printed key caps and the reset cap into their holes from the inside of the front shell.
@@ -175,7 +187,11 @@ boost OUT- ---------------------------> J9 pin 9  (GND)
 
 ## VII. Customizing the case
 
-The case is generated from [source/ak_pocket_v7.scad](../resources/case/source/ak_pocket_v7.scad) with [OpenSCAD](https://openscad.org/). Main parameters:
+The case is generated from [source/ak_pocket_v7.scad](../resources/case/source/ak_pocket_v7.scad) with [OpenSCAD](https://openscad.org/).
+
+> **Note:** This source is still v7. It does not have the v7.1 engravings, larger logo, or battery contact slots. Use the v7.1 STL or 3MF files to print the current case.
+
+Main parameters:
 
 ```text
 GROVE     = true | false         // kit with or without Grove connectors

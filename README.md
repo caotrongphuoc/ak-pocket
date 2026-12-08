@@ -82,7 +82,7 @@ This repository contains **ready-to-flash firmware binaries**, the **3D case fil
     <td align="center"><img src="resources/images/case/case_back_iso.png" alt="AK Pocket case back" width="400"/></td>
   </tr>
 </table>
-<p align="center"><strong><em>Figure 3:</em></strong> AK Pocket v7 case, front and back</p>
+<p align="center"><strong><em>Figure 3:</em></strong> AK Pocket case, front and back</p>
 
 A pocket-sized 3D printed case (64.2 x 87.7 mm, 14.6 or 16.4 mm thick depending on the Grove connectors) with a flat front, a clear lens over the OLED, low printed key caps, and a sliding battery door for **2 x AAA** batteries. The kit can also run from USB.
 

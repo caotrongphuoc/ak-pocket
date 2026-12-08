@@ -139,9 +139,9 @@ Never flash an application at `0x08000000`; it overwrites the bootloader.
 Format: `ak_pocket_v<N>_<variant>_<part>.<ext>`, all `lower_snake_case`, `N` is the case revision, `variant` is `grove` or `nogrove`.
 
 ```
-resources/case/stl_grove/ak_pocket_v7_grove_front.stl
-resources/case/stl_nogrove/ak_pocket_v7_nogrove_key_cap.stl
-resources/case/3mf_p2s/ak_pocket_v7_grove_16.4mm_plate1_body_main_color.3mf
+resources/case/stl_grove/ak_pocket_v7.1_grove_front.stl
+resources/case/stl_nogrove/ak_pocket_v7.1_nogrove_key_cap.stl
+resources/case/3mf_p2s/ak_pocket_v7.1_grove_16.4mm_plate1_body_main_color.3mf
 resources/case/source/ak_pocket_v7.scad
 ```
 
