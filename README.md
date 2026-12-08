@@ -65,7 +65,7 @@ This repository contains **ready-to-flash firmware binaries**, the **3D case fil
 
 - MCU **STM32L151CBT6**: 128 KB Flash, 16 KB RAM.
 - **1.54" OLED** (SSD1309 driver), **3 buttons** (Up, Down, Mode), **buzzer**.
-- **RS485**, **Qwiic** and **Grove** connectors.
+- **RS485**, **Qwiic** and **Grove** connectors. An optional **PCF85063A** RTC module on the Qwiic/Grove connector keeps the Mini Clock time when the kit is off.
 
 <table align="center">
   <tr>
@@ -122,10 +122,14 @@ The Game Hub opens on a menu: **[Up]** / **[Down]** pick a game, **[Mode]** star
 | **3D Map** | First-person 3D maze. | Forward | Turn left | Turn right | James Howard (Arduboy3D), MIT |
 | **Block Stack** | Falling blocks, clear full rows. | Move right | Move left | Rotate | AKOS, Apache-2.0 |
 | **T-Rex** | Endless runner, jump the cacti and duck the birds. | - | Duck | Jump | AlexIII (t-rex-duino), MIT |
+| **Zomwar** | Lane defense: hold back the zombies with your gunner and the cars. | Move up | Move down | Fire | [zomwar-game](https://github.com/caotrongphuoc/zomwar-game), MIT |
+| **Eleven Meter** | Penalty shootout against a goalkeeper. | Shoot center | Shoot left | Shoot right | [11m-game](https://github.com/caotrongphuoc/11m-game), MIT |
+| **Cat vs Dog** | Throwing duel over a wall with wind, against the computer. | Aim higher | Aim lower | Hold to charge, release to throw | [cat-dog-fight](https://github.com/caotrongphuoc/cat-dog-fight), MIT |
+| **Mini Clock** | Clock app: digital and analog clock, alarm, stopwatch, timer, world clock, calendar. | Next | Previous | Select | [mini-clock](https://github.com/caotrongphuoc/mini-clock), MIT |
 
 </div>
 
-Planned for the Game Hub, ported from the author's standalone games: [Zomwar](https://github.com/caotrongphuoc/zomwar-game), [Eleven Meter](https://github.com/caotrongphuoc/11m-game), and [Cat vs Dog Fight](https://github.com/caotrongphuoc/cat-dog-fight).
+Zomwar, Eleven Meter, Cat vs Dog, and Mini Clock are the author's standalone AK Base Kit projects, ported into the Game Hub. Each one goes back to the Game Hub menu from its own menu (**Exit**, or hold **[Mode]** in Eleven Meter).
 
 Full controls, game over buttons, and notes for every game: [docs/04-guide-game-list.md](docs/04-guide-game-list.md).
 
@@ -146,7 +150,7 @@ Binaries in [resources/bin/](resources/bin/):
 
 | File | Flash address | Description |
 | :--- | :---: | :--- |
-| `ak-pocket-game-hub-v1.0.0.bin` | `0x08003000` | AK Pocket Game Hub with all games. |
+| `ak-pocket-game-hub-v1.0.0.bin` | `0x08003000` | AK Pocket Game Hub with all 11 games and apps. |
 | `zomwar-game-application.bin` | `0x08003000` | [Zomwar](https://github.com/caotrongphuoc/zomwar-game) as a standalone game (replaces the Game Hub). |
 | `ak-base-kit-stm32l151-boot.bin` | `0x08000000` | AK Base Kit bootloader, only needed on a blank kit (flash with an ST-Link). |
 
@@ -162,7 +166,7 @@ Step-by-step guide and troubleshooting: [docs/03-guide-flashing-firmware.md](doc
 
 - [AKOS](https://github.com/the-ak-foundation/akos) and the Game Hub project: Apache-2.0, Copyright 2025 AK Foundation.
 - [AK Embedded Base Kit](https://github.com/the-ak-foundation/ak-base-kit-stm32l151) bootloader: MIT, Copyright (c) 2022 AK Foundation.
-- [Zomwar](https://github.com/caotrongphuoc/zomwar-game), [Eleven Meter](https://github.com/caotrongphuoc/11m-game), [Cat vs Dog Fight](https://github.com/caotrongphuoc/cat-dog-fight): MIT, Copyright (c) 2022 AK Foundation.
+- [Zomwar](https://github.com/caotrongphuoc/zomwar-game), [Eleven Meter](https://github.com/caotrongphuoc/11m-game), [Cat vs Dog Fight](https://github.com/caotrongphuoc/cat-dog-fight), [Mini Clock](https://github.com/caotrongphuoc/mini-clock): MIT, Copyright (c) 2022 AK Foundation.
 - Ported games in the Game Hub, all MIT:
   - Dino Runner, from [t-rex-duino](https://github.com/AlexIII/t-rex-duino): Copyright (c) 2020 github.com/AlexIII
   - UFO: Copyright (c) 2018 Athene Allen
