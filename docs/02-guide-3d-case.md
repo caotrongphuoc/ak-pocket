@@ -20,10 +20,10 @@ This guide covers the AK Pocket v7.1 case: which files to print, printer setting
 
 <table align="center">
   <tr>
-    <td align="center"><img src="../resources/images/case/case_overview.png" alt="AK Pocket v7 case overview" width="900"/></td>
+    <td align="center"><img src="../resources/images/case/case_overview.png" alt="AK Pocket v7.1 case overview" width="900"/></td>
   </tr>
 </table>
-<p align="center"><strong><em>Figure 1:</em></strong> AK Pocket case, front, back, and cross section (v7 render)</p>
+<p align="center"><strong><em>Figure 1:</em></strong> AK Pocket v7.1 case, front, back, and cross section</p>
 
 Pick the variant that matches your kit:
 
@@ -47,14 +47,23 @@ Key features:
 </table>
 <p align="center"><strong><em>Figure 2:</em></strong> Exploded view and inside view</p>
 
-Full dimensions: [technical drawing (PDF)](../resources/case/ak_pocket_v7_drawing.pdf). The drawing is from v7; v7.1 keeps the same outer dimensions.
+<table align="center">
+  <tr>
+    <td align="center"><img src="../resources/images/case/case_technical_drawing.png" alt="Technical drawing" width="900"/></td>
+  </tr>
+</table>
+<p align="center"><strong><em>Figure 3:</em></strong> Main views and dimensions (v7.1, Grove variant)</p>
+
+Full dimensions: [technical drawing (PDF)](../resources/case/ak_pocket_v7_drawing.pdf). The PDF is from v7; v7.1 keeps the same outer dimensions.
 
 ### What changed in v7.1
 
 v7.1 keeps the v7 shape and fit. It changes the engravings and the battery box:
 
-- **Text and logo** are as large as the space allows, so they print cleanly: League Gothic font, "OFF" / "ON" 1.9 mm tall on the switch side, "OK" and the 2 arrows under the keys 4 mm tall, "AK POCKET" 9.6 mm tall on the right side door, the slogan 4.1 mm tall on the left side door.
-- **Back:** the "AK BASE KIT STM32L151" line is gone. The AK Foundation logo is 1.4 times larger (36 x 40.6 mm), in a 0.8 mm deep recess, and the logo inlay on plate 2 grows to match.
+- **Front:** plain, with no signature. Only "OK" and the 2 arrows under the keys remain, 4 mm tall.
+- **Side doors:** plain, with no text. The finger grooves at the top edge stay.
+- **Switch side:** "OFF" / "ON" 1.9 mm tall.
+- **Back:** the "AK BASE KIT STM32L151" line is gone. The logo is the AK symbol only, 1.4 times larger (35.9 x 34.9 mm), centered, in a 0.8 mm deep recess. The logo inlay on plate 2 matches it.
 - **Battery box:** new slots hold the metal contacts of a store-bought 2 x AAA holder (see [Section IV](#iv-extra-parts)).
 - **Battery door:** "+" and "-" marks 3.5 mm tall above each battery replace the old text and arrow.
 - The lens and the lens cut file are unchanged.
@@ -148,7 +157,7 @@ Estimated time and filament (check the exact numbers after slicing):
     <td align="center"><img src="../resources/images/case/case_wiring_battery.png" alt="Battery wiring" width="900"/></td>
   </tr>
 </table>
-<p align="center"><strong><em>Figure 3:</em></strong> Battery wiring to J9</p>
+<p align="center"><strong><em>Figure 4:</em></strong> Battery wiring to J9</p>
 
 ```text
 Battery+ (left end of battery box) -> switch -> boost IN+
@@ -181,7 +190,7 @@ boost OUT- ---------------------------> J9 pin 9  (GND)
     <td align="center"><img src="../resources/images/case/case_section.png" alt="Cross sections of both variants" width="900"/></td>
   </tr>
 </table>
-<p align="center"><strong><em>Figure 4:</em></strong> Cross sections, Grove and no-Grove variants</p>
+<p align="center"><strong><em>Figure 5:</em></strong> Cross sections, Grove and no-Grove variants</p>
 
 ---
 
@@ -189,7 +198,7 @@ boost OUT- ---------------------------> J9 pin 9  (GND)
 
 The case is generated from [source/ak_pocket_v7.scad](../resources/case/source/ak_pocket_v7.scad) with [OpenSCAD](https://openscad.org/).
 
-> **Note:** This source is still v7. It does not have the v7.1 engravings, larger logo, or battery contact slots. Use the v7.1 STL or 3MF files to print the current case.
+> **Note:** This source is still v7. It still has the signature, the door text, and the full AK Foundation logo, and it has no battery contact slots. Use the v7.1 STL or 3MF files to print the current case.
 
 Main parameters:
 
