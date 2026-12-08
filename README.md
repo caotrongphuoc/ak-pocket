@@ -35,6 +35,8 @@
 | [README.md](README.md) | Project overview, game list, and quick start. |
 | [docs/01-guide-contributing-rules.md](docs/01-guide-contributing-rules.md) | Commit messages, file naming, and firmware release rules. |
 | [docs/02-guide-3d-case.md](docs/02-guide-3d-case.md) | Printing, wiring, and assembling the 3D printed case. |
+| [docs/03-guide-flashing-firmware.md](docs/03-guide-flashing-firmware.md) | Installing `ak-flash`, flashing the Game Hub and the bootloader, troubleshooting. |
+| [docs/04-guide-game-list.md](docs/04-guide-game-list.md) | Every game in the Game Hub and its controls. |
 
 </div>
 
@@ -62,7 +64,7 @@ This repository contains **ready-to-flash firmware binaries**, the **3D case fil
 <p align="center"><strong><em>Figure 1:</em></strong> AK Embedded Base Kit - STM32L151</p>
 
 - MCU **STM32L151CBT6**: 128 KB Flash, 16 KB RAM.
-- **1.54" OLED**, **3 buttons** (Up, Down, Mode), **buzzer**.
+- **1.54" OLED** (SSD1309 driver), **3 buttons** (Up, Down, Mode), **buzzer**.
 - **RS485**, **Qwiic** and **Grove** connectors.
 
 <table align="center">
@@ -107,52 +109,60 @@ STL files for any printer and ready-made plates for the Bambu Lab P2S are in [re
 
 <!-- TODO: add a GIF for each game -->
 
+The Game Hub opens on a menu: **[Up]** / **[Down]** pick a game, **[Mode]** starts it.
+
 <div align="center">
 
-| Game | Description | Buttons | Source / License |
-| :--- | :--- | :--- | :--- |
-| **Bike Racer** | *TBD* | *TBD* | codingABI, MIT |
-| **Math Rush** | *TBD* | *TBD* | AKOS, Apache-2.0 |
-| **Hollow** | *TBD* | *TBD* | AKOS, Apache-2.0 |
-| **UFO** | *TBD* | *TBD* | Athene Allen, MIT |
-| **Map3D** | *TBD* | *TBD* | James Howard, MIT |
-| **Block Stack** | *TBD* | *TBD* | AKOS, Apache-2.0 |
-| **Dino Runner** | *TBD* | *TBD* | AlexIII (t-rex-duino), MIT |
-| **Zomwar** *(standalone)* | *TBD* | *TBD* | AK Foundation, MIT |
+| Game | Description | Up | Down | Mode | Source / License |
+| :--- | :--- | :---: | :---: | :---: | :--- |
+| **Bike Racer** | Motorbike race through the bends, 5 laps. | Steer right | Steer left | Throttle | codingABI, MIT |
+| **Math Rush** | Arithmetic quiz against the clock, pick 1 of 2 answers. | Right answer | Left answer | Confirm | AKOS, Apache-2.0 |
+| **Hollow** | Escape a cave that keeps closing in. | Move right | Move left | - | AKOS, Apache-2.0 |
+| **UFO** | Side-scrolling shooter, 3 HP and 3 bombs. | Fly up | Fly down | Fire | Athene Allen, MIT |
+| **3D Map** | First-person 3D maze. | Forward | Turn left | Turn right | James Howard (Arduboy3D), MIT |
+| **Block Stack** | Falling blocks, clear full rows. | Move right | Move left | Rotate | AKOS, Apache-2.0 |
+| **T-Rex** | Endless runner, jump the cacti and duck the birds. | - | Duck | Jump | AlexIII (t-rex-duino), MIT |
 
 </div>
 
+Planned for the Game Hub, ported from the author's standalone games: [Zomwar](https://github.com/caotrongphuoc/zomwar-game), [Eleven Meter](https://github.com/caotrongphuoc/11m-game), and [Cat vs Dog Fight](https://github.com/caotrongphuoc/cat-dog-fight).
+
+Full controls, game over buttons, and notes for every game: [docs/04-guide-game-list.md](docs/04-guide-game-list.md).
+
 ## Quick Start
 
-<!-- TODO: fill in file names once v1.0.0 binaries are released -->
+AK Pocket runs on the **AK Embedded Base Kit v3** (1.54" **SSD1309** OLED).
 
-1. **Download** the Game Hub `.bin` that matches your OLED (`sh1106` or `ssd1309`) from [Releases](https://github.com/caotrongphuoc/ak-pocket/releases).
-2. **Flash** it at the application address:
+1. **Install** [ak-flash](https://github.com/ak-embedded-software/ak-flash) and plug the kit into your PC over USB.
+2. **Flash** the Game Hub at the application address:
 
    ```bash
-   ak-flash /dev/ttyUSB0 ak-pocket-game-hub-vX.Y.Z-<oled>.bin 0x08003000
+   ak-flash /dev/ttyUSB0 resources/bin/ak-pocket-game-hub-v1.0.0.bin 0x08003000
    ```
 
-3. **Play:** reset the kit and pick a game from the Game Hub menu.
+3. **Play:** the kit restarts into the Game Hub menu.
 
-Other binaries in [resources/bin/](resources/bin/):
+Binaries in [resources/bin/](resources/bin/):
 
 | File | Flash address | Description |
 | :--- | :---: | :--- |
-| `ak-base-kit-stm32l151-boot.bin` | `0x08000000` | AK Base Kit bootloader, only needed on a blank kit. |
-| `zomwar-game-application.bin` | `0x08003000` | [Zomwar](https://github.com/caotrongphuoc/zomwar-game) as a standalone game. |
+| `ak-pocket-game-hub-v1.0.0.bin` | `0x08003000` | AK Pocket Game Hub with all games. |
+| `zomwar-game-application.bin` | `0x08003000` | [Zomwar](https://github.com/caotrongphuoc/zomwar-game) as a standalone game (replaces the Game Hub). |
+| `ak-base-kit-stm32l151-boot.bin` | `0x08000000` | AK Base Kit bootloader, only needed on a blank kit (flash with an ST-Link). |
+
+Step-by-step guide and troubleshooting: [docs/03-guide-flashing-firmware.md](docs/03-guide-flashing-firmware.md).
 
 ## Build Your Own
 
-1. Get an [AK Embedded Base Kit](https://epcb.vn/products/ak-embedded-base-kit-lap-trinh-nhung-vi-dieu-khien-mcu).
+1. Get an [AK Embedded Base Kit v3](https://epcb.vn/products/ak-embedded-base-kit-lap-trinh-nhung-vi-dieu-khien-mcu).
 2. Print the case and fit the kit into it: [docs/02-guide-3d-case.md](docs/02-guide-3d-case.md).
-3. Flash the firmware (see [Quick Start](#quick-start)).
+3. Flash the firmware: [docs/03-guide-flashing-firmware.md](docs/03-guide-flashing-firmware.md).
 
 ## Credits
 
 - [AKOS](https://github.com/the-ak-foundation/akos) and the Game Hub project: Apache-2.0, Copyright 2025 AK Foundation.
 - [AK Embedded Base Kit](https://github.com/the-ak-foundation/ak-base-kit-stm32l151) bootloader: MIT, Copyright (c) 2022 AK Foundation.
-- [Zomwar](https://github.com/caotrongphuoc/zomwar-game): MIT, Copyright (c) 2022 AK Foundation.
+- [Zomwar](https://github.com/caotrongphuoc/zomwar-game), [Eleven Meter](https://github.com/caotrongphuoc/11m-game), [Cat vs Dog Fight](https://github.com/caotrongphuoc/cat-dog-fight): MIT, Copyright (c) 2022 AK Foundation.
 - Ported games in the Game Hub, all MIT:
   - Dino Runner, from [t-rex-duino](https://github.com/AlexIII/t-rex-duino): Copyright (c) 2020 github.com/AlexIII
   - UFO: Copyright (c) 2018 Athene Allen
