@@ -1,6 +1,6 @@
 <h1 align="center">Contributing rules</h1>
 
-This document defines how changes are made to the AK Pocket repository: folder layout, commit message format, file naming, and the steps for publishing a new firmware binary. The conventions follow the ones used in [zomwar-game](https://github.com/caotrongphuoc/zomwar-game/blob/main/docs/02-guide-coding-rules.md).
+This document defines how changes are made to the AK Pocket repository: folder layout, commit message format, file naming, and the steps for publishing a new firmware binary. The conventions follow the ones used in [zomwar-game](https://github.com/caotrongphuoc/zomwar-game/blob/main/docs/01-guide-coding-rules.md).
 
 ---
 
@@ -69,7 +69,7 @@ git push                                      # push to remote
 
 ```text
 [ADD] initial repo structure
-[ADD] game hub v1.0.0 binaries for sh1106 and ssd1309
+[ADD] game hub v1.0.0 binary
 [UPDATE] case front shell v2 with wider oled window
 [REMOVE] unused board photo
 [DOC] flashing guide troubleshooting section
@@ -92,7 +92,7 @@ Files in `docs/` follow the format `<NN>-<category>-<topic>.md`:
 
 | Component | Convention | Example |
 |---|---|---|
-| `NN` | A 2-digit sequence number, starting from `00`. Reflects reading order: guides come first, design docs come after. | `00`, `01`, `02` |
+| `NN` | A 2-digit sequence number, starting from `01`. Reflects reading order: guides come first, design docs come after. | `01`, `02`, `03` |
 | `category` | Document category. Only `guide` and `design` are allowed; do not add new categories. | `guide`, `design` |
 | `topic` | Main topic, written in `kebab-case` (lowercase, words separated by `-`). | `contributing-rules`, `flashing-firmware` |
 
@@ -119,12 +119,11 @@ Do not use Nintendo or Game Boy names, logos, or images anywhere in the reposito
 
 ### 2. Firmware binaries
 
-Format: `<product>-<firmware>-v<semver>[-<oled>].bin`, all lowercase, words separated by `-`. The `<oled>` suffix (`sh1106`, `ssd1309`) is only used when the binary depends on the OLED driver. Third-party binaries keep their upstream name.
+Format: `<product>-<firmware>-v<semver>.bin`, all lowercase, words separated by `-`. AK Pocket targets the AK Base Kit v3 with the **SSD1309** OLED only, so there is no OLED suffix. Binaries copied from another repository keep their upstream name.
 
 ```
 resources/bin/ak-base-kit-stm32l151-boot.bin
-resources/bin/ak-pocket-game-hub-v1.0.0-sh1106.bin
-resources/bin/ak-pocket-game-hub-v1.0.0-ssd1309.bin
+resources/bin/ak-pocket-game-hub-v1.0.0.bin
 resources/bin/zomwar-game-application.bin
 ```
 
@@ -156,7 +155,7 @@ Renders of the case go to `resources/images/case/case_<view>.png`. When the case
 2. Copy the binaries into `resources/bin/`, named as in [Section IV.2](#2-firmware-binaries).
 3. Flash the binaries from the repository onto a clean kit and play every game.
 4. Update `README.md` (game list, Quick Start file names).
-5. Create the tag and the GitHub Release, writing the AKOS commit, OLED variant, and game list in the release notes:
+5. Create the tag and the GitHub Release, writing the AKOS commit, the game list, and the MIT license text of every ported game in the release notes:
 
    ```bash
    git tag -a vX.Y.Z -m "AK Pocket vX.Y.Z"
@@ -168,7 +167,7 @@ Renders of the case go to `resources/images/case/case_<view>.png`. When the case
 
 ## VI. References
 
-- [zomwar-game coding rules](https://github.com/caotrongphuoc/zomwar-game/blob/main/docs/02-guide-coding-rules.md): the commit and document conventions this guide is based on.
+- [zomwar-game coding rules](https://github.com/caotrongphuoc/zomwar-game/blob/main/docs/01-guide-coding-rules.md): the commit and document conventions this guide is based on.
 - [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html): version numbers used for firmware and releases.
 - [Pro Git: Tagging](https://git-scm.com/book/en/v2/Git-Basics-Tagging): annotated tags used for releases.
 
