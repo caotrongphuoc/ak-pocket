@@ -22,9 +22,12 @@
 
 ## Gameplay Demo
 
-<!-- TODO: 30-60 s gameplay video -->
-
-*Coming soon.*
+<table align="center">
+  <tr>
+    <td align="center"><img src="resources/images/games/game_hub_demo.gif" alt="Game Hub gameplay demo" width="512"/></td>
+  </tr>
+</table>
+<p align="center"><strong><em>Figure 1:</em></strong> All 11 games and apps of the Game Hub</p>
 
 ## Documentation
 
@@ -61,7 +64,7 @@ This repository contains **ready-to-flash firmware binaries**, the **3D case fil
     <td align="center"><img src="resources/images/board/ak-embedded-base-kit-version-3.jpg" alt="AK Embedded Base Kit - STM32L151 - v3.0" width="480"/></td>
   </tr>
 </table>
-<p align="center"><strong><em>Figure 1:</em></strong> AK Embedded Base Kit - STM32L151</p>
+<p align="center"><strong><em>Figure 2:</em></strong> AK Embedded Base Kit - STM32L151</p>
 
 - MCU **STM32L151CBT6**: 128 KB Flash, 16 KB RAM.
 - **1.54" OLED** (SSD1309 driver), **3 buttons** (Up, Down, Mode), **buzzer**.
@@ -72,7 +75,7 @@ This repository contains **ready-to-flash firmware binaries**, the **3D case fil
     <td align="center"><img src="resources/images/board/board-view-top-bottom.png" width="900"/></td>
   </tr>
 </table>
-<p align="center"><strong><em>Figure 2:</em></strong> Board view Top + Bottom</p>
+<p align="center"><strong><em>Figure 3:</em></strong> Board view Top + Bottom</p>
 
 ### II. Case
 
@@ -82,7 +85,7 @@ This repository contains **ready-to-flash firmware binaries**, the **3D case fil
     <td align="center"><img src="resources/images/case/case_back_iso.png" alt="AK Pocket case back" width="400"/></td>
   </tr>
 </table>
-<p align="center"><strong><em>Figure 3:</em></strong> AK Pocket case, front and back</p>
+<p align="center"><strong><em>Figure 4:</em></strong> AK Pocket case, front and back</p>
 
 A pocket-sized 3D printed case (64.2 x 87.7 mm, 14.6 or 16.4 mm thick depending on the Grove connectors) with a flat front, a clear lens over the OLED, low printed key caps, and a sliding battery door for **2 x AAA** batteries. The kit can also run from USB.
 
@@ -107,7 +110,28 @@ STL files for any printer and ready-made plates for the Bambu Lab P2S are in [re
 
 ## Game List
 
-<!-- TODO: add a GIF for each game -->
+<table align="center">
+  <tr>
+    <td align="center"><img src="resources/images/games/game_hub_menu.gif" alt="Game Hub menu" width="256"/><br/><strong>Game Hub menu</strong></td>
+    <td align="center"><img src="resources/images/games/game_bike_racer.gif" alt="Bike Racer" width="256"/><br/><strong>Bike Racer</strong></td>
+    <td align="center"><img src="resources/images/games/game_math_rush.gif" alt="Math Rush" width="256"/><br/><strong>Math Rush</strong></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="resources/images/games/game_hollow.gif" alt="Hollow" width="256"/><br/><strong>Hollow</strong></td>
+    <td align="center"><img src="resources/images/games/game_ufo.gif" alt="UFO" width="256"/><br/><strong>UFO</strong></td>
+    <td align="center"><img src="resources/images/games/game_map3d.gif" alt="3D Map" width="256"/><br/><strong>3D Map</strong></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="resources/images/games/game_block_stack.gif" alt="Block Stack" width="256"/><br/><strong>Block Stack</strong></td>
+    <td align="center"><img src="resources/images/games/game_dino_runner.gif" alt="T-Rex" width="256"/><br/><strong>T-Rex</strong></td>
+    <td align="center"><img src="resources/images/games/game_zomwar.gif" alt="Zomwar" width="256"/><br/><strong>Zomwar</strong></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="resources/images/games/game_eleven_meter.gif" alt="Eleven Meter" width="256"/><br/><strong>Eleven Meter</strong></td>
+    <td align="center"><img src="resources/images/games/game_cat_dog.gif" alt="Cat vs Dog" width="256"/><br/><strong>Cat vs Dog</strong></td>
+    <td align="center"><img src="resources/images/games/game_mini_clock.gif" alt="Mini Clock" width="256"/><br/><strong>Mini Clock</strong></td>
+  </tr>
+</table>
 
 The Game Hub opens on a menu: **[Up]** / **[Down]** pick a game, **[Mode]** starts it.
 

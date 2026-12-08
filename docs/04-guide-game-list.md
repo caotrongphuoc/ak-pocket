@@ -26,7 +26,7 @@ This guide describes every game and app in the AK Pocket Game Hub and how to con
 
 ## I. Game Hub menu
 
-<!-- TODO: GIF of the Game Hub menu -->
+<p align="center"><img src="../resources/images/games/game_hub_menu.gif" alt="Game Hub menu" width="512"/></p>
 
 | Button | Action |
 | :---: | :--- |
@@ -57,7 +57,7 @@ Every game keeps its best score, records, and settings in the kit's EEPROM, so t
 
 ### 1. Bike Racer
 
-<!-- TODO: gameplay GIF -->
+<p align="center"><img src="../resources/images/games/game_bike_racer.gif" alt="Bike Racer" width="512"/></p>
 
 A motorbike race seen from behind the rider. The road bends left and right; finish 5 laps. The bike keeps a gentle cruising speed on its own, and steering through a bend costs speed, so use the throttle to keep it up.
 
@@ -69,7 +69,7 @@ A motorbike race seen from behind the rider. The road bends left and right; fini
 
 ### 2. Math Rush
 
-<!-- TODO: gameplay GIF -->
+<p align="center"><img src="../resources/images/games/game_math_rush.gif" alt="Math Rush" width="512"/></p>
 
 A quick arithmetic quiz (addition, subtraction, multiplication, division). Each question shows two answers; pick the right one before the timer runs out. Answering faster earns a time bonus, and every 10 questions the level goes up. The best score is kept while the kit is powered.
 
@@ -81,7 +81,7 @@ A quick arithmetic quiz (addition, subtraction, multiplication, division). Each 
 
 ### 3. Hollow
 
-<!-- TODO: gameplay GIF -->
+<p align="center"><img src="../resources/images/games/game_hollow.gif" alt="Hollow" width="512"/></p>
 
 You are trapped in a cave whose ceiling and floor keep closing in while debris falls from above. Keep moving to a spot with enough room before the gap closes on you, and survive as long as you can.
 
@@ -93,7 +93,7 @@ You are trapped in a cave whose ceiling and floor keep closing in while debris f
 
 ### 4. UFO
 
-<!-- TODO: gameplay GIF -->
+<p align="center"><img src="../resources/images/games/game_ufo.gif" alt="UFO" width="512"/></p>
 
 A side-scrolling shooter. Fly the UFO up and down, shoot the incoming enemies, and avoid getting hit. The UFO has 3 hit points and 3 bombs; a bomb clears the screen when things get busy.
 
@@ -106,7 +106,7 @@ A side-scrolling shooter. Fly the UFO up and down, shoot the incoming enemies, a
 
 ### 5. 3D Map
 
-<!-- TODO: gameplay GIF -->
+<p align="center"><img src="../resources/images/games/game_map3d.gif" alt="3D Map" width="512"/></p>
 
 Walk through a maze in first-person 3D. Look around, explore the corridors, and open the map to see where you are.
 
@@ -126,7 +126,7 @@ On the map:
 
 ### 6. Block Stack
 
-<!-- TODO: gameplay GIF -->
+<p align="center"><img src="../resources/images/games/game_block_stack.gif" alt="Block Stack" width="512"/></p>
 
 Falling blocks: move and rotate each piece so it fills complete rows. Full rows are cleared and score points; clearing several rows at once scores more. The game ends when the stack reaches the top.
 
@@ -138,7 +138,7 @@ Falling blocks: move and rotate each piece so it fills complete rows. Full rows 
 
 ### 7. T-Rex (Dino Runner)
 
-<!-- TODO: gameplay GIF -->
+<p align="center"><img src="../resources/images/games/game_dino_runner.gif" alt="T-Rex" width="512"/></p>
 
 An endless runner. The dinosaur runs on its own and gets faster over time; jump over the cacti and duck under the birds.
 
@@ -150,7 +150,7 @@ An endless runner. The dinosaur runs on its own and gets faster over time; jump 
 
 ### 8. Zomwar
 
-<!-- TODO: gameplay GIF -->
+<p align="center"><img src="../resources/images/games/game_zomwar.gif" alt="Zomwar" width="512"/></p>
 
 Lane defense. Zombies walk in from the right on 5 lanes; move your gunner between the lanes and shoot them before they reach the left side. Each lane can have a car that runs a zombie over once, and tombstones that block bullets. The game has its own menu: **Play**, **Setting** (cars, tombstones, zombie speed, sound), **Rank** (top scores), and **Exit**.
 
@@ -164,7 +164,7 @@ On the Rank screen, any button goes back to the Zomwar menu.
 
 ### 9. Eleven Meter
 
-<!-- TODO: gameplay GIF -->
+<p align="center"><img src="../resources/images/games/game_eleven_meter.gif" alt="Eleven Meter" width="512"/></p>
 
 A penalty shootout against the computer goalkeeper: take 5 kicks and score at least 3 to win. Pick where to shoot within 3 seconds, or the shooter kicks to the center on his own. Shooting in a hurry makes a miss more likely. The best score is kept.
 
@@ -178,7 +178,7 @@ After the fifth kick, the full time score shows for 2 seconds; **[Mode]** skips 
 
 ### 10. Cat vs Dog
 
-<!-- TODO: gameplay GIF -->
+<p align="center"><img src="../resources/images/games/game_cat_dog.gif" alt="Cat vs Dog" width="512"/></p>
 
 A turn-based throwing duel over a wall. You are the cat, the computer is the dog, and both start with 100 HP. On your turn, set the angle, then hold **[Mode]** to charge the power bar and release it to throw. Watch the wind: it pushes every throw. The game menu has **1 Player**, **Level** (Easy or Hard computer), **Sound**, and **Exit**.
 
@@ -193,7 +193,7 @@ A turn-based throwing duel over a wall. You are the cat, the computer is the dog
 
 ### 11. Mini Clock
 
-<!-- TODO: GIF of the clock screens -->
+<p align="center"><img src="../resources/images/games/game_mini_clock.gif" alt="Mini Clock" width="512"/></p>
 
 A clock app with 8 screens, picked from its own menu: **Digital**, **Analog**, **Alarm**, **Stopwatch**, **Timer**, **World Clock** (32 cities), **Calendar** (events with reminders), and **Setting** (time, 12/24 h, inverted colors, brightness, mute, hourly chime, alarm sound). **Exit** goes back to the Game Hub.
 
