@@ -1,6 +1,6 @@
 <h1 align="center">Game list</h1>
 
-This guide describes every game and app in the AK Pocket Game Hub and how to control it with the kit's three buttons: **[Up]**, **[Down]**, and **[Mode]**. As you face the screen, the buttons are, from left to right, **[Down]**, **[Up]**, **[Mode]**.
+This guide covers all 16 games in AK Pocket Game Hub v1.1.0. With the screen facing you, the three buttons are **[Down]**, **[Up]**, and **[Mode]** from left to right.
 
 ---
 
@@ -18,7 +18,12 @@ This guide describes every game and app in the AK Pocket Game Hub and how to con
   - [8. Zomwar](#8-zomwar)
   - [9. Eleven Meter](#9-eleven-meter)
   - [10. Cat vs Dog](#10-cat-vs-dog)
-  - [11. Mini Clock](#11-mini-clock)
+  - [11. No Brake](#11-no-brake)
+  - [12. Pig Fury](#12-pig-fury)
+  - [13. In The Depth](#13-in-the-depth)
+  - [14. Panda Jump](#14-panda-jump)
+  - [15. Lumen Run](#15-lumen-run)
+  - [16. Auto Snake](#16-auto-snake)
 - [III. Standalone games](#iii-standalone-games)
 - [IV. Sources and licenses](#iv-sources-and-licenses)
 
@@ -47,9 +52,14 @@ The name in the table below is the name shown in the menu.
 | ZOMWAR | Zomwar | Lane defense |
 | ELEVEN METER | Eleven Meter | Sports |
 | CAT VS DOG | Cat vs Dog Fight | Turn-based duel |
-| MINI CLOCK | Mini Clock | Clock app |
+| NO BRAKE | No Brake | Racing |
+| PIG FURY | Pig Fury | Brawler |
+| IN THE DEPTH | In The Depth | Side-scrolling dodger |
+| PANDA JUMP | Panda Jump | Arcade |
+| LUMEN RUN | Lumen Run | Maze chase |
+| AUTO SNAKE | Auto Snake | Idle demo |
 
-Every game keeps its best score, records, and settings in the kit's EEPROM, so they survive a power cycle.
+Games that save records or settings in the kit's EEPROM keep them across power cycles.
 
 ---
 
@@ -191,48 +201,101 @@ A turn-based throwing duel over a wall. You are the cat, the computer is the dog
 
 > **Note:** The original game also has a 2-player mode over an nRF24 radio. The AK Base Kit v3 has no nRF24 radio, so the Game Hub version is 1 player only.
 
-### 11. Mini Clock
+### 11. No Brake
 
-<p align="center"><img src="../resources/images/games/game_mini_clock.gif" alt="Mini Clock" width="512"/></p>
+<p align="center"><img src="../resources/images/games/game_no_brake.gif" alt="No Brake" width="512"/></p>
 
-A clock app with 8 screens, picked from its own menu: **Digital**, **Analog**, **Alarm**, **Stopwatch**, **Timer**, **World Clock** (32 cities), **Calendar** (events with reminders), and **Setting** (time, 12/24 h, inverted colors, brightness, mute, hourly chime, alarm sound). **Exit** goes back to the Game Hub.
+A race down a winding road against the clock. After the countdown, hold **[Mode]** to accelerate; release it to slow down, because there is no brake. Leaving the road, hitting a barrier, a car, or a stone, or running out of time ends the race. Passing close to the traffic earns a bonus. The game has its own menu: **Play**, **Settings** (Easy, Normal, Hard: a harder race has a longer track), **Charts** (high scores), and **Exit**.
 
-A long press is a 2 second hold. **[Mode] + [Up]** / **[Mode] + [Down]** means pressing **[Up]** or **[Down]** while **[Mode]** is held. A **[Mode]** press acts when you release it, so holding **[Mode]** for a combo or a long press does not also trigger the normal **[Mode]** action.
+| Button | No Brake menu | Settings | Racing | Game over / race complete |
+| :---: | :--- | :--- | :--- | :--- |
+| **[Up]** | Previous item | Harder | Steer right | No Brake menu |
+| **[Down]** | Next item | Easier | Steer left | No Brake menu |
+| **[Mode]** | Select. **Exit** goes back to the Game Hub. | Save and go back | Hold to accelerate | Race again |
 
-| Screen | [Up] | [Down] | [Mode] | Other |
-| :--- | :--- | :--- | :--- | :--- |
-| Digital, Analog | | | Clock menu | |
-| Clock menu | Next screen | Previous screen | Open | |
-| Alarm list | Previous | Next | Edit the alarm, or **Add New** / **Back** | Long **[Up]**: on/off. Long **[Down]**: delete. **[Mode] + [Up]**: new alarm. **[Mode] + [Down]**: clock menu. |
-| Alarm edit | Increase | Decrease | Next field; on **Delete?** deletes, on **Save?** saves | Long **[Mode]**: skip to the next field |
-| Stopwatch | Lap | Scroll laps | Start / pause | Long **[Mode]**: reset. Long **[Up]** or **[Down]**: clock menu. |
-| Timer | Increase | Decrease | Start / pause | **[Mode] + [Up]** / **[Mode] + [Down]**: pick hour, minute, second. Long **[Up]**: reset. Long **[Down]**: clock menu. |
-| World Clock | Next city | Previous city | Clock menu | The chosen city sets the time zone of every screen. |
-| Calendar month | Previous day | Next day | Events of the day | Long **[Mode]**: add an event. Long **[Up]** / **[Down]**: previous / next month. **[Mode] + [Up]**: clock menu. |
-| Calendar day list | Next event | Previous event, or add one when the day is empty | Edit the event | Long **[Mode]**: delete. Long **[Down]**: back to the month. |
-| Calendar event edit | Increase | Decrease | Next field; the last field saves | Long **[Mode]**: save now (delete, for a new event). Long **[Down]**: cancel. |
-| Setting lists | Previous | Next | Select | |
-| Ringing | Stop | Stop | Stop | Stops on its own after 60 s. |
+On the Charts screen, **[Mode]** or **[Down]** goes back to the No Brake menu.
 
-Keeping the time:
+### 12. Pig Fury
 
-- **With a PCF85063A RTC module** on the Qwiic/Grove connector, Mini Clock reads the time from it, so the time survives power-off.
-- **Without the module**, Mini Clock asks you to set the time the first time you open it. The time keeps counting while you play other games, until the kit is powered off.
+<p align="center"><img src="../resources/images/games/game_pig_fury.gif" alt="Pig Fury" width="512"/></p>
 
-> **Note:** Alarms, the timer, and calendar reminders only ring while Mini Clock is open. The Game Hub runs one game or app at a time.
+A brawler. The pig stands in the middle while wolves come at it from both sides. Punch toward a wolf (three punches make a combo), jump and kick, or pick up an axe from the ground and throw it. In **Normal** mode the pig has 5 HP and each wolf 2 HP; in **Hard** mode the pig has 3 HP and each wolf 3 HP. The game menu is a carousel: **Play**, **Config** (game mode, sound), and **Exit**.
+
+| Button | Pig Fury menu | Config | In game |
+| :---: | :--- | :--- | :--- |
+| **[Up]** | Next item | Previous setting | Punch right. Next to an axe: pick it up. Holding an axe: throw it right. |
+| **[Down]** | Previous item | Next setting | Punch left. Next to an axe: pick it up. Holding an axe: throw it left. |
+| **[Mode]** | Select. **Exit** goes back to the Game Hub. | Change the setting. **Exit** saves and goes back. | Jump. Punch in the air for a jump kick. |
+
+After the game over screen, the game goes back to the Pig Fury menu on its own.
+
+### 13. In The Depth
+
+<p align="center"><img src="../resources/images/games/game_in_the_depth.gif" alt="In The Depth" width="512"/></p>
+
+Steer a submarine through the deep sea. Bombs drift in from the right and spikes rise from the seabed; each hit costs hearts, and shields take the hit first. Pick up the gifts on the way:
+
+- **Heart**: one more heart (up to 3).
+- **Shield**: one more shield (up to 3).
+- **Coin**: 10 points.
+- **Nuke**: blows up every bomb and spike on the screen.
+
+The game has its own menu: **Dive**, **Setting** (**Mode** sets how much a hit costs, **Speed**, **Sound**), **Rank** (top 3 scores), and **Exit**.
+
+| Button | In The Depth menu | Setting | In game | Game over |
+| :---: | :--- | :--- | :--- | :--- |
+| **[Up]** | Next item | Previous setting | Hold to dive up | Rank |
+| **[Down]** | Previous item | Next setting | Hold to dive down | Dive again |
+| **[Mode]** | Select. **Exit** goes back to the Game Hub. | Change the setting. **Exit** goes back. | | In The Depth menu |
+
+On the Rank screen, any button goes back to the In The Depth menu.
+
+### 14. Panda Jump
+
+<p align="center"><img src="../resources/images/games/game_panda_jump.gif" alt="Panda Jump" width="512"/></p>
+
+The panda climbs three bamboo poles, on either side of each pole. Bugs crawl along the poles and arrows fly across the screen. Land on a bug from above to squash it for points; touching a bug any other way, or an arrow, ends the game. Survive until the timer runs out to win. The game has its own menu: **Panda Game**, **Setting** (difficulty, sound, time limit), **Charts** (top 3 scores), and **Exit**.
+
+| Button | Panda Jump menu | Setting | In game | Victory / game over |
+| :---: | :--- | :--- | :--- | :--- |
+| **[Up]** | Previous item | Previous setting | Move right: to the other side of the pole, then to the next pole | Play again |
+| **[Down]** | Next item | Next setting | Move left | |
+| **[Mode]** | Select. **Exit** goes back to the Game Hub. | Change the setting. **Back to menu** goes back. | Tap to climb, hold to slide down | Panda Jump menu |
+
+On the Charts screen, any button goes back to the Panda Jump menu.
+
+### 15. Lumen Run
+
+<p align="center"><img src="../resources/images/games/game_lumen_run.gif" alt="Lumen Run" width="512"/></p>
+
+Guide a repair rover through a dark station, collect all the power cells, and avoid three security drones. The rover's lamp reveals nearby corridors. Pick up a square surge node to light the entire station and disable the drones for four seconds. Clear the board to advance to a faster level. You start with three lives, and the game saves your best score in EEPROM.
+
+| Button | In game | Game over |
+| :---: | :--- | :--- |
+| **[Up]** / **[Down]** | Move up / down | Play again |
+| Hold **[Mode]**, then tap **[Up]** / **[Down]** | Move left / right | |
+| Tap **[Mode]** | Pause / resume | Back to the Game Hub |
+| Hold **[Mode]** alone for 1.2 s | Back to the Game Hub | |
+
+The rover keeps moving in the selected direction and takes a queued turn as soon as it can.
+
+### 16. Auto Snake
+
+<p align="center"><img src="../resources/images/games/game_auto_snake.gif" alt="Auto Snake" width="512"/></p>
+
+Watch a snake navigate to food on its own. When its body grows long enough, it trims its tail and keeps going. Start it from the menu or leave the Game Hub idle for 30 seconds. Press **[Mode]** to return to the menu.
 
 ---
 
 ## III. Standalone games
 
-Zomwar, Eleven Meter, Cat vs Dog Fight, and Mini Clock were first built by the author as separate firmware for the AK Embedded Base Kit, and are now part of the Game Hub. Their original repositories:
+Zomwar, Eleven Meter, and Cat vs Dog Fight were first built by the author as separate firmware for the AK Embedded Base Kit, and are now part of the Game Hub. Their original repositories:
 
 | Game | Repository |
 | :--- | :--- |
 | Zomwar | [zomwar-game](https://github.com/caotrongphuoc/zomwar-game) |
 | Eleven Meter | [11m-game](https://github.com/caotrongphuoc/11m-game) |
 | Cat vs Dog Fight | [cat-dog-fight](https://github.com/caotrongphuoc/cat-dog-fight) |
-| Mini Clock | [mini-clock](https://github.com/caotrongphuoc/mini-clock) |
 
 The standalone Zomwar binary is still in [resources/bin/](../resources/bin/). To run it on its own instead of the Game Hub, see [03-guide-flashing-firmware.md](03-guide-flashing-firmware.md#iv-flash-a-standalone-game).
 
@@ -254,7 +317,12 @@ The Game Hub games are part of [AKOS](https://github.com/the-ak-foundation/akos)
 | Zomwar | `zomwar/` | Port of [zomwar-game](https://github.com/caotrongphuoc/zomwar-game) | MIT, Copyright (c) 2022 AK Foundation |
 | Eleven Meter | `eleven_meter/` | Port of [11m-game](https://github.com/caotrongphuoc/11m-game) | MIT, Copyright (c) 2022 AK Foundation |
 | Cat vs Dog | `cat_dog/` | Port of [cat-dog-fight](https://github.com/caotrongphuoc/cat-dog-fight) | MIT, Copyright (c) 2022 AK Foundation |
-| Mini Clock | `mini_clock/` | Port of [mini-clock](https://github.com/caotrongphuoc/mini-clock) | MIT, Copyright (c) 2022 AK Foundation |
+| No Brake | `no_brake/` | Port of [Project-NoBraKe](https://github.com/tranTrungDung05/Project-NoBraKe) | MIT, Copyright (c) 2022 AK Foundation |
+| Pig Fury | `pig_fury/` | Port of [AK-Pig-Fury](https://github.com/Tr6r/AK-Pig-Fury) | MIT, Copyright (c) 2022 AK Foundation |
+| In The Depth | `in_the_depth/` | Port of [In_The_Depth_Game](https://github.com/KimThanhNguyen1409/In_The_Depth_Game) | MIT, Copyright (c) 2022 AK Foundation |
+| Panda Jump | `panda_jump/` | Port of [Panda-Jump-Game](https://github.com/MinhQuocNguyenHoang/Panda-Jump-Game) | MIT, Copyright (c) 2022 AK Foundation |
+| Lumen Run | `lumen_run/` | AKOS original maze-chase game | Apache-2.0 |
+| Auto Snake | `auto_snake/` | AKOS original | Apache-2.0 |
 
 ---
 

@@ -27,7 +27,7 @@
     <td align="center"><img src="resources/images/games/game_hub_demo.gif" alt="Game Hub gameplay demo" width="512"/></td>
   </tr>
 </table>
-<p align="center"><strong><em>Figure 1:</em></strong> All 11 games and apps of the Game Hub</p>
+<p align="center"><strong><em>Figure 1:</em></strong> Gameplay from the 16 games in Game Hub v1.1.0</p>
 
 ## Documentation
 
@@ -68,7 +68,7 @@ This repository contains **ready-to-flash firmware binaries**, the **3D case fil
 
 - MCU **STM32L151CBT6**: 128 KB Flash, 16 KB RAM.
 - **1.54" OLED** (SSD1309 driver), **3 buttons** (Up, Down, Mode), **buzzer**.
-- **RS485**, **Qwiic** and **Grove** connectors. An optional **PCF85063A** RTC module on the Qwiic/Grove connector keeps the Mini Clock time when the kit is off.
+- **RS485**, **Qwiic** and **Grove** connectors.
 
 <table align="center">
   <tr>
@@ -129,7 +129,16 @@ STL files for any printer and ready-made plates for the Bambu Lab P2S are in [re
   <tr>
     <td align="center"><img src="resources/images/games/game_eleven_meter.gif" alt="Eleven Meter" width="256"/><br/><strong>Eleven Meter</strong></td>
     <td align="center"><img src="resources/images/games/game_cat_dog.gif" alt="Cat vs Dog" width="256"/><br/><strong>Cat vs Dog</strong></td>
-    <td align="center"><img src="resources/images/games/game_mini_clock.gif" alt="Mini Clock" width="256"/><br/><strong>Mini Clock</strong></td>
+    <td align="center"><img src="resources/images/games/game_no_brake.gif" alt="No Brake" width="256"/><br/><strong>No Brake</strong></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="resources/images/games/game_pig_fury.gif" alt="Pig Fury" width="256"/><br/><strong>Pig Fury</strong></td>
+    <td align="center"><img src="resources/images/games/game_in_the_depth.gif" alt="In The Depth" width="256"/><br/><strong>In The Depth</strong></td>
+    <td align="center"><img src="resources/images/games/game_panda_jump.gif" alt="Panda Jump" width="256"/><br/><strong>Panda Jump</strong></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="resources/images/games/game_lumen_run.gif" alt="Lumen Run" width="256"/><br/><strong>Lumen Run</strong></td>
+    <td align="center"><img src="resources/images/games/game_auto_snake.gif" alt="Auto Snake" width="256"/><br/><strong>Auto Snake</strong></td>
   </tr>
 </table>
 
@@ -149,11 +158,16 @@ The Game Hub opens on a menu: **[Up]** / **[Down]** pick a game, **[Mode]** star
 | **Zomwar** | Lane defense: hold back the zombies with your gunner and the cars. | Move up | Move down | Fire | [zomwar-game](https://github.com/caotrongphuoc/zomwar-game), MIT |
 | **Eleven Meter** | Penalty shootout against a goalkeeper. | Shoot center | Shoot left | Shoot right | [11m-game](https://github.com/caotrongphuoc/11m-game), MIT |
 | **Cat vs Dog** | Throwing duel over a wall with wind, against the computer. | Aim higher | Aim lower | Hold to charge, release to throw | [cat-dog-fight](https://github.com/caotrongphuoc/cat-dog-fight), MIT |
-| **Mini Clock** | Clock app: digital and analog clock, alarm, stopwatch, timer, world clock, calendar. | Next | Previous | Select | [mini-clock](https://github.com/caotrongphuoc/mini-clock), MIT |
+| **No Brake** | Race down a winding road against the clock, past the traffic. | Steer right | Steer left | Hold to accelerate | [Project-NoBraKe](https://github.com/tranTrungDung05/Project-NoBraKe), MIT |
+| **Pig Fury** | Brawler: punch, kick, and throw axes at the wolves coming from both sides. | Hit right | Hit left | Jump | [AK-Pig-Fury](https://github.com/Tr6r/AK-Pig-Fury), MIT |
+| **In The Depth** | Steer a submarine past bombs and spikes, collect gifts. | Dive up | Dive down | - | [In_The_Depth_Game](https://github.com/KimThanhNguyen1409/In_The_Depth_Game), MIT |
+| **Panda Jump** | Climb the bamboo, squash the bugs, dodge the arrows. | Move right | Move left | Tap to climb, hold to slide down | [Panda-Jump-Game](https://github.com/MinhQuocNguyenHoang/Panda-Jump-Game), MIT |
+| **Lumen Run** | Collect power cells with a rover in a dark station and evade security drones. | Move up | Move down | Tap to pause, hold with Up/Down to steer left/right | AKOS, Apache-2.0 |
+| **Auto Snake** | Watch the snake find its own route to food and trim its tail. | - | - | Back to the menu | AKOS, Apache-2.0 |
 
 </div>
 
-Zomwar, Eleven Meter, Cat vs Dog, and Mini Clock are the author's standalone AK Base Kit projects, ported into the Game Hub. Each one goes back to the Game Hub menu from its own menu (**Exit**, or hold **[Mode]** in Eleven Meter).
+Zomwar, Eleven Meter, and Cat vs Dog are the author's standalone AK Base Kit projects; No Brake, Pig Fury, In The Depth, and Panda Jump are AK Base Kit games by other authors. All of them are ported into the Game Hub, and each one goes back to the Game Hub menu from its own menu (**Exit**, or hold **[Mode]** in Eleven Meter).
 
 Full controls, game over buttons, and notes for every game: [docs/04-guide-game-list.md](docs/04-guide-game-list.md).
 
@@ -165,7 +179,7 @@ AK Pocket runs on the **AK Embedded Base Kit v3** (1.54" **SSD1309** OLED).
 2. **Flash** the Game Hub at the application address:
 
    ```bash
-   ak-flash /dev/ttyUSB0 resources/bin/ak-pocket-game-hub-v1.0.0.bin 0x08003000
+   ak-flash /dev/ttyUSB0 resources/bin/ak-pocket-game-hub-v1.1.0.bin 0x08003000
    ```
 
 3. **Play:** the kit restarts into the Game Hub menu.
@@ -174,7 +188,8 @@ Binaries in [resources/bin/](resources/bin/):
 
 | File | Flash address | Description |
 | :--- | :---: | :--- |
-| `ak-pocket-game-hub-v1.0.0.bin` | `0x08003000` | AK Pocket Game Hub with all 11 games and apps. |
+| `ak-pocket-game-hub-v1.1.0.bin` | `0x08003000` | Current Game Hub with 16 games, including Lumen Run and Auto Snake. |
+| `ak-pocket-game-hub-v1.0.0.bin` | `0x08003000` | Previous Game Hub with 11 games and apps, including Mini Clock. |
 | `zomwar-game-application.bin` | `0x08003000` | [Zomwar](https://github.com/caotrongphuoc/zomwar-game) as a standalone game (replaces the Game Hub). |
 | `ak-base-kit-stm32l151-boot.bin` | `0x08000000` | AK Base Kit bootloader, only needed on a blank kit (flash with an ST-Link). |
 
@@ -190,7 +205,8 @@ Step-by-step guide and troubleshooting: [docs/03-guide-flashing-firmware.md](doc
 
 - [AKOS](https://github.com/the-ak-foundation/akos) and the Game Hub project: Apache-2.0, Copyright 2025 AK Foundation.
 - [AK Embedded Base Kit](https://github.com/the-ak-foundation/ak-base-kit-stm32l151) bootloader: MIT, Copyright (c) 2022 AK Foundation.
-- [Zomwar](https://github.com/caotrongphuoc/zomwar-game), [Eleven Meter](https://github.com/caotrongphuoc/11m-game), [Cat vs Dog Fight](https://github.com/caotrongphuoc/cat-dog-fight), [Mini Clock](https://github.com/caotrongphuoc/mini-clock): MIT, Copyright (c) 2022 AK Foundation.
+- [Zomwar](https://github.com/caotrongphuoc/zomwar-game), [Eleven Meter](https://github.com/caotrongphuoc/11m-game), [Cat vs Dog Fight](https://github.com/caotrongphuoc/cat-dog-fight): MIT, Copyright (c) 2022 AK Foundation.
+- [No Brake](https://github.com/tranTrungDung05/Project-NoBraKe), [Pig Fury](https://github.com/Tr6r/AK-Pig-Fury), [In The Depth](https://github.com/KimThanhNguyen1409/In_The_Depth_Game), [Panda Jump](https://github.com/MinhQuocNguyenHoang/Panda-Jump-Game): MIT, Copyright (c) 2022 AK Foundation.
 - Ported games in the Game Hub, all MIT:
   - Dino Runner, from [t-rex-duino](https://github.com/AlexIII/t-rex-duino): Copyright (c) 2020 github.com/AlexIII
   - UFO: Copyright (c) 2018 Athene Allen

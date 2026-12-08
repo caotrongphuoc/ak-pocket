@@ -34,7 +34,8 @@ The application partition holds **one firmware at a time**: the Game Hub, or a s
 
 | File in [resources/bin/](../resources/bin/) | Address | When to flash |
 | :--- | :---: | :--- |
-| `ak-pocket-game-hub-v1.0.0.bin` | `0x08003000` | Normal use: the Game Hub with all games. |
+| `ak-pocket-game-hub-v1.1.0.bin` | `0x08003000` | Current Game Hub with 16 games. |
+| `ak-pocket-game-hub-v1.0.0.bin` | `0x08003000` | Previous Game Hub with Mini Clock. |
 | `zomwar-game-application.bin` | `0x08003000` | Only if you want Zomwar on its own. |
 | `ak-base-kit-stm32l151-boot.bin` | `0x08000000` | Only on a blank kit, or after the bootloader was erased. |
 
@@ -86,7 +87,7 @@ sudo usermod -aG dialout $USER
 2. Flash the Game Hub at the application address:
 
    ```bash
-   ak-flash /dev/ttyUSB0 resources/bin/ak-pocket-game-hub-v1.0.0.bin 0x08003000
+   ak-flash /dev/ttyUSB0 resources/bin/ak-pocket-game-hub-v1.1.0.bin 0x08003000
    ```
 
 3. When it finishes, the kit restarts into the Game Hub menu. Use **[Up]** / **[Down]** to pick a game and **[Mode]** to start it. See [04-guide-game-list.md](04-guide-game-list.md) for the controls of every game.
@@ -101,7 +102,7 @@ A standalone game uses the same application address as the Game Hub:
 ak-flash /dev/ttyUSB0 resources/bin/zomwar-game-application.bin 0x08003000
 ```
 
-To go back to the Game Hub, flash `ak-pocket-game-hub-v1.0.0.bin` again as in [Section III](#iii-flash-the-game-hub).
+To go back to the Game Hub, flash `ak-pocket-game-hub-v1.1.0.bin` again as in [Section III](#iii-flash-the-game-hub).
 
 ---
 
