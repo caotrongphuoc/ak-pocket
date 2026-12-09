@@ -59,6 +59,7 @@ Full dimensions: [technical drawing (PDF)](../resources/case/ak_pocket_v7.1_draw
 - **No boost module:** the batteries now feed the kit's 5 V rail through a Schottky diode (see [Section V](#v-battery-wiring)).
 - **Power switch:** it moved to the right edge, next to the USB-C port, with "ON" / "OFF" on either side. A pocket inside the front shell holds an SS12D00 switch.
 - **Ports:** the USB-C slot is wider (10 x 7.3 mm). The port window is 13 mm longer and now shows RS485, UART3, and I2C. The side door on that edge has a thin tongue that covers the top of the USB-C slot.
+- **Speaker grille:** the 4 x 4 grille in the back shell now sits over the buzzer (L1), at the top right seen from the back. The mirror fix had moved it to the other side.
 - **SWD / UART1 header:** the inner wall of the front shell is 5 mm lower over 20 mm, so a right-angle 1 x 7 header fits.
 - **Fit:** the 4 corners have the same 4 mm radius, the side doors close with about 0.05 mm of play, the door ends are filled in, and a blocked part of a door rail is open again.
 - **Bezel and key caps:** the bezel is 0.5 mm lower. The key caps are 1.1 mm longer and stick out about 2.3 mm.
