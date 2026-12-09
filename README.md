@@ -15,7 +15,11 @@
 
 > The AK Pocket is here, built on the AK Embedded Base Kit (STM32L151) with AKOS at its heart and a library of games.
 
-<!-- TODO: banner GIF 2:1, finished device in its case running the Game Hub menu -->
+<p align="center">
+  <a href="resources/images/banner/banner_ak_pocket_2x1.png">
+    <img src="resources/images/banner/banner_ak_pocket.gif" alt="AK Pocket: 16 games in your pocket - the 3D printed case running the Game Hub menu, the menu icons of all 16 games, and gameplay from each game on the AK Embedded Base Kit; click for the static 2:1 cover" width="1280" height="640"/>
+  </a>
+</p>
 
 <hr>
 
@@ -80,13 +84,13 @@ This repository contains **ready-to-flash firmware binaries**, the **3D case fil
 
 <table align="center">
   <tr>
-    <td align="center"><img src="resources/images/case/case_front_iso_grove.png" alt="AK Pocket case front" width="400"/></td>
+    <td align="center"><img src="resources/images/case/case_front_iso.png" alt="AK Pocket case front" width="400"/></td>
     <td align="center"><img src="resources/images/case/case_back_iso.png" alt="AK Pocket case back" width="400"/></td>
   </tr>
 </table>
 <p align="center"><strong><em>Figure 4:</em></strong> AK Pocket case, front and back</p>
 
-A pocket-sized 3D printed case (64.2 x 87.7 mm, 14.6 or 16.4 mm thick depending on the Grove connectors) with a flat front, a clear lens over the OLED, low printed key caps, and a sliding battery door for **2 x AAA** batteries. The kit can also run from USB.
+A pocket-sized 3D printed case (64.2 x 87.7 x 16.4 mm) with a flat front, a clear lens over the OLED, printed key caps, an **ON / OFF** switch next to the USB-C port, and a sliding battery door for **2 x AAA** batteries. The kit can also run from USB.
 
 STL files for any printer and ready-made plates for the Bambu Lab P2S are in [resources/case/](resources/case/). See [docs/02-guide-3d-case.md](docs/02-guide-3d-case.md).
 
