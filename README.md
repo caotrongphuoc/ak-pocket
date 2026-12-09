@@ -5,11 +5,10 @@
 </div>
 
 <p align="center">
+  <img src="https://img.shields.io/badge/language-C-red?style=flat-square&logo=c" alt="Language">
   <img src="https://img.shields.io/badge/mcu-STM32L151-red?style=flat-square" alt="MCU">
-  <img src="https://img.shields.io/badge/rtos-AKOS-red?style=flat-square" alt="RTOS">
+  <img src="https://img.shields.io/badge/framework-AKOS-red?style=flat-square" alt="Framework">
   <img src="https://img.shields.io/badge/hardware-AK%20Base%20Kit-red?style=flat-square" alt="Hardware">
-  <img src="https://img.shields.io/badge/license-Apache--2.0-blue?style=flat-square" alt="License">
-  <img src="https://img.shields.io/github/v/release/caotrongphuoc/ak-pocket?style=flat-square&label=release" alt="Release">
 </p>
 
 # AK Pocket - Handheld game console built on AK Embedded Base Kit
